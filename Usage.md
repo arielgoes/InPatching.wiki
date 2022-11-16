@@ -1,4 +1,4 @@
-# Usage
+# InPatching configuration
 
 After installation, you may choose to run (i) the control plane version [(Patcher\_vo)](https://github.com/arielgoes/InPatching/tree/main/Patcher_v0) or (ii) the data plane version [(InPatching (FRR))](https://github.com/arielgoes/InPatching/tree/main/FRR).
 
