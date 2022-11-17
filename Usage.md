@@ -5,7 +5,7 @@ After installation, you may choose to run (i) the control plane version [(Patche
 
 The user can define the topology in [`network.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/network.py). In this case, the topology is already set as 5-ring topology, where each switch/node has an alternative link path to detour possible network link failures. See the images below:
 
-5-RING IMAGE...
+![test](https://github.com/arielgoes/InPatching/blob/main/resources/5-ring-topology.svg)
 
 ## Rule installation
 The [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/controller.py) file is responsible for handling P4Runtime switch objects for Bmv2 switches to mainly set primary and alternative hops based on output ports and pre-defined routes (lines 50, 53) 
