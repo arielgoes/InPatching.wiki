@@ -17,14 +17,15 @@ The [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/cont
     <em>Fig: InPatching controller</em>
 </p>
 
-
+## InPatching approach
+For now, there are two available time-out based approaches: (i) Pipeline InPatching and (ii) Stop-N-Wait InPatching. In the first, when a time-out event occurs, all incoming packets try a different alternative hop - at a broadcast fashion - and rapidly converge in a period of time close to a time-out epoch. While in the second, in a time-out event, all incoming packet must go through the same alternative hop choice until a new time-out trigger.
 
 ## Time-out control
 Right above, we can see a 5-ring subgraph represented by node s1, s2, s3, s4 and s5 where the main flow *f1* passes - i.e., an original flow path. If, let's say, link **s5-s1** fails for some reason (e.g., misconfiguration, port failure), *InPatching* times-out. To control packets time-outs, the user defines a static threshold value (for now) in microseconds (μs) - `maxTimeOut` variable defined in [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/controller.py) above (line 54)
 
 
 ## Running an example:
-1. In a terminal, start the mininet topology: `sudo python` [`network.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/network.py)
+1. In a terminal, start the Mininet topology: `sudo python` [`network.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/network.py)
 2. In a second terminal, install routing rules: `python` [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/controller.py)
 3. In the first terminal (step 1), open host 1 and host 2 terminals - i.e., `xterm h1 h2`
 4. In h2, sniff incoming packets: `python snd-rcv-scripts/receive.py`
