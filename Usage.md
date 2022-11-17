@@ -8,9 +8,10 @@ The user can define the topology in [`network.py`](https://github.com/arielgoes/
 5-RING IMAGE...
 
 ## Rule installation
-The [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/controller.py) file is responsible for handling P4Runtime communication objects with Bmv2 switches, 
+The [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/controller.py) file is responsible for handling P4Runtime switch objects for Bmv2 switches to mainly set primary and alternative hops based on output ports and pre-defined routes (lines 50, 53) 
+
 <p>
-  <img src="resources/icc23-overview2-1.png" alt="drawing" style="width:700px;"/>
+  <img src="https://github.com/arielgoes/InPatching/blob/main/resources/controller_InPatching_head.png" alt="drawing" width="1000"/>
 </p>
 <p>
     <em>Fig: InPatching controller</em>
@@ -19,7 +20,7 @@ The [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/cont
 
 
 ## Time-out control
-Right above, we can see a 5-ring subgraph represented by node s1, s2, s3, s4 and s5 where the main flow *f1* passes - i.e., an original flow path. If, let's say, link **s5-s1** fails for some reason (e.g., misconfiguration, port failure), *InPatching* times-out. To control packets time-outs, we define a static threshold value (for now) - variable `maxTimeOut` defined in [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/controller.py).
+Right above, we can see a 5-ring subgraph represented by node s1, s2, s3, s4 and s5 where the main flow *f1* passes - i.e., an original flow path. If, let's say, link **s5-s1** fails for some reason (e.g., misconfiguration, port failure), *InPatching* times-out. To control packets time-outs, the user defines a static threshold value (for now) in microseconds (μs) - `maxTimeOut` variable defined in [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/controller.py) above (line 54)
 
 
 
