@@ -4,10 +4,10 @@
 
 ## Installation
 Install git - if not already:\
-$ `apt-get install git`\
+$ `apt-get install git`
 
 Clone the repository:\
-$ `git clone https://github.com/arielgoes/InPatching.git`\
+$ `git clone https://github.com/arielgoes/InPatching.git`
 
 
 
