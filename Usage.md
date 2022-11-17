@@ -17,10 +17,11 @@ The [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/cont
     <em>Fig: InPatching controller</em>
 </p>
 
-## InPatching non-cooperative implementations
+## InPatching implementations
+### InPatching non-cooperative implementations
 For now, there are two available time-out based approaches: (i) Pipeline InPatching and (ii) Stop-N-Wait InPatching. In the first, when a time-out event occurs, all incoming packets try a different alternative hop - at a broadcast fashion - and rapidly converge in a period of time close to a time-out epoch. While in the second, in a time-out event, all incoming packet must go through the same alternative hop choice until a new time-out trigger. **Note**: these are non-cooperative implementations - i.e., flows can only
 
-## InPatching cooperative implementations
+### InPatching cooperative implementations
 For now, there is only one [cooperative implementation](https://github.com/arielgoes/InPatching/blob/main/FRR/p4src/fast_reroute_smart_MASTER.p4) where two flows try to reduce each others' total elapsed time to convergence into a feasible path detour after a like failure is detected.
 
 ## Time-out control
