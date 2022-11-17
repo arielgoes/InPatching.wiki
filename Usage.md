@@ -3,7 +3,7 @@
 After installation, you may choose to run (i) the control plane version [(Patcher\_vo)](https://github.com/arielgoes/InPatching/tree/main/Patcher_v0) or (ii) the data plane version [(InPatching (FRR))](https://github.com/arielgoes/InPatching/tree/main/FRR).
 
 
-The user can define the topology in [`network.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/network.py). In this case, the topology is already set as 5-ring topology, where each switch/node has an alternative link path to detour possible network link failures. See the images below:
+The user can define the topology in [`network.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/network.py). In this case, the topology is already set as 5-ring topology, where each switch/node has an alternative link path to detour possible network link failures. See the image below:
 
 <img src="https://github.com/arielgoes/InPatching/blob/main/resources/5-ring-topology.png" width="500px"/>
 
@@ -23,6 +23,9 @@ The [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/cont
 Right above, we can see a 5-ring subgraph represented by node s1, s2, s3, s4 and s5 where the main flow *f1* passes - i.e., an original flow path. If, let's say, link **s5-s1** fails for some reason (e.g., misconfiguration, port failure), *InPatching* times-out. To control packets time-outs, the user defines a static threshold value (for now) in microseconds (μs) - `maxTimeOut` variable defined in [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/controller.py) above (line 54)
 
 
-
-
-
+## Running an example:
+1. In a terminal, start the mininet topology: `sudo python` [`network.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/network.py)
+2. In a second terminal, install routing rules: `python` [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/controller.py)
+3. In the first terminal (step 1), open host 1 and host 2 terminals - i.e., `xterm h1 h2`
+4. In h2, sniff incoming packets: `python snd-rcv-scripts/receive.py`
+5. In h1, send flow *f1* packets: `python snd-rcv-scripts/send_socket_path_id_0_multiple_packets.py`
