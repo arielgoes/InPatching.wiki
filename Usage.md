@@ -7,11 +7,11 @@ The user can define the topology in [`network.py`](https://github.com/arielgoes/
 
 5-RING IMAGE...
 
-# Rule installation
-The [controller.py]() file is responsible for handling P4Runtime communication objects with Bmv2 switches,  
+## Rule installation
+The [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/controller.py) file is responsible for handling P4Runtime communication objects with Bmv2 switches,  
 
-# Time-out control
-Right above, we can see a 5-ring subgraph represented by node s1, s2, s3, s4 and s5 where the main flow *f1* passes - i.e., an original flow path. If, let's say, link **s4-s5** fails for some reason (e.g., misconfiguration, port failure), *InPatching* times-out. To control packets time-outs,  
+## Time-out control
+Right above, we can see a 5-ring subgraph represented by node s1, s2, s3, s4 and s5 where the main flow *f1* passes - i.e., an original flow path. If, let's say, link **s5-s1** fails for some reason (e.g., misconfiguration, port failure), *InPatching* times-out. To control packets time-outs, we define a static threshold value (for now) - variable `maxTimeOut` defined in [`controller.py`](https://github.com/arielgoes/InPatching/blob/main/FRR/controller.py).
 
 
 
